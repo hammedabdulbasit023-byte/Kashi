@@ -1,0 +1,788 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kashi — UI/UX Designer and Frontend Developer">
+    <title>Kashi | UI/UX Designer</title>
+
+    <style>
+        /* GENERAL STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #080808;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .accent {
+            color: #7568ff;
+        }
+
+        /* NAVIGATION */
+        header {
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            background: rgba(8, 8, 8, 0.95);
+            border-bottom: 1px solid #222;
+        }
+
+        nav {
+            min-height: 75px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            order: 2;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            list-style: none;
+            order: 1;
+        }
+
+        .nav-links a {
+            color: #cccccc;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #7568ff;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 100px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-label {
+            color: #7568ff;
+            font-size: 14px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 7vw, 82px);
+            line-height: 1.1;
+            margin-bottom: 25px;
+        }
+
+        .hero p {
+            color: #aaaaaa;
+            font-size: 17px;
+            max-width: 650px;
+            margin-bottom: 35px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 25px;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .primary-btn {
+            background: #7568ff;
+            color: white;
+        }
+
+        .primary-btn:hover {
+            background: #594bdc;
+            transform: translateY(-3px);
+        }
+
+        .secondary-btn {
+            border: 1px solid #555;
+            color: white;
+        }
+
+        .secondary-btn:hover {
+            border-color: #7568ff;
+            color: #7568ff;
+            transform: translateY(-3px);
+        }
+
+        /* GENERAL SECTION STYLES */
+        section {
+            padding: 100px 0;
+            scroll-margin-top: 75px;
+        }
+
+        .section-label {
+            color: #7568ff;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: clamp(30px, 5vw, 45px);
+            margin-bottom: 25px;
+        }
+
+        .section-description {
+            color: #aaaaaa;
+            max-width: 700px;
+            font-size: 16px;
+        }
+
+        /* ABOUT SECTION */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text p {
+            color: #aaaaaa;
+            margin-bottom: 18px;
+        }
+
+        .about-card {
+            background: #121212;
+            border: 1px solid #252525;
+            border-radius: 12px;
+            padding: 35px;
+        }
+
+        .about-card h3 {
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+
+        .about-card p {
+            color: #aaaaaa;
+        }
+
+        /* SKILLS SECTION */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .skill-card {
+            background: #121212;
+            border: 1px solid #252525;
+            padding: 30px;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .skill-card:hover {
+            border-color: #7568ff;
+            transform: translateY(-5px);
+        }
+
+        .skill-card h3 {
+            margin-bottom: 12px;
+        }
+
+        .skill-card p {
+            color: #aaaaaa;
+            font-size: 14px;
+        }
+
+        /* PROJECT SECTION */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .project-card {
+            background: #121212;
+            border: 1px solid #252525;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: #7568ff;
+        }
+
+        .project-image {
+            height: 220px;
+            background: #1b1b1b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #7568ff;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .project-info {
+            padding: 25px;
+        }
+
+        .project-info h3 {
+            margin-bottom: 10px;
+        }
+
+        .project-info p {
+            color: #aaaaaa;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .project-link {
+            color: #7568ff;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* CONTACT SECTION */
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-top: 40px;
+        }
+
+        .contact-text p {
+            color: #aaaaaa;
+            margin-bottom: 20px;
+        }
+
+        .email-link {
+            color: #7568ff;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .social-links {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .social-links a {
+            display: block;
+            background: #121212;
+            border: 1px solid #252525;
+            padding: 16px;
+            border-radius: 7px;
+            color: #dddddd;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #7568ff;
+            border-color: #7568ff;
+            transform: translateY(-3px);
+        }
+
+        /* FOOTER */
+        footer {
+            border-top: 1px solid #252525;
+            padding: 30px 0;
+            text-align: center;
+            color: #777777;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 768px) {
+            nav {
+                min-height: 70px;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                width: 88%;
+            }
+
+            nav {
+                flex-direction: column-reverse;
+                justify-content: center;
+                gap: 10px;
+                padding: 12px 0;
+            }
+
+            .logo {
+                font-size: 23px;
+            }
+
+            .nav-links {
+                gap: 16px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-links a {
+                font-size: 11px;
+            }
+
+            .hero {
+                min-height: 90vh;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            section {
+                padding: 75px 0;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .social-links {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .social-links a {
+                padding: 13px 10px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header>
+        <div class="container">
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+
+                <a href="#home" class="logo">Kashi<span class="accent">.</span></a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <main>
+        <section class="hero" id="home">
+            <div class="container">
+                <div class="hero-content">
+                    <p class="hero-label">UI/UX Designer & Frontend Learner</p>
+
+                    <h1>
+                        Designing digital
+                        experiences that
+                        <span class="accent">matter.</span>
+                    </h1>
+
+                    <p>
+                        I design meaningful digital experiences by combining
+                        creativity, user understanding, and problem-solving
+                        to help businesses create products people love.
+                    </p>
+
+                    <div class="buttons">
+                        <a href="#projects" class="btn primary-btn">
+                            View My Work
+                        </a>
+
+                        <a href="#contact" class="btn secondary-btn">
+                            Let's Talk
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section id="about">
+            <div class="container">
+                <div class="about-content">
+
+                    <div class="about-text">
+                        <p class="section-label">About Me</p>
+
+                        <h2 class="section-title">
+                            More than just good-looking designs.
+                        </h2>
+
+                        <p>
+                            I'm a UI/UX designer passionate about creating
+                            digital products that solve real problems.
+                            I believe great design goes beyond appearance;
+                            it should be useful, accessible, and intuitive.
+                        </p>
+
+                        <p>
+                            My approach combines user research, visual
+                            design, and thoughtful problem-solving to
+                            create experiences that work for both users
+                            and businesses.
+                        </p>
+
+                        <p>
+                            I'm also developing my frontend skills to
+                            bridge the gap between design and development.
+                        </p>
+                    </div>
+
+                    <div class="about-card">
+                        <h3>My Design Philosophy</h3>
+
+                        <p>
+                            Understand the problem before designing
+                            the solution. Every decision should have
+                            a purpose, and every experience should
+                            make life easier for its users.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS SECTION -->
+        <section id="skills">
+            <div class="container">
+                <p class="section-label">What I Do</p>
+
+                <h2 class="section-title">Skills & Expertise</h2>
+
+                <p class="section-description">
+                    I combine design thinking and technical skills
+                    to create useful and engaging digital experiences.
+                </p>
+
+                <div class="skills-grid">
+
+                    <div class="skill-card">
+                        <h3>UI Design</h3>
+                        <p>
+                            Creating clean, modern, and visually
+                            appealing user interfaces.
+                        </p>
+                    </div>
+
+                    <div class="skill-card">
+                        <h3>UX Design</h3>
+                        <p>
+                            Understanding user needs and designing
+                            simple, intuitive experiences.
+                        </p>
+                    </div>
+
+                    <div class="skill-card">
+                        <h3>Figma</h3>
+                        <p>
+                            Wireframing, prototyping, design systems,
+                            and interface design.
+                        </p>
+                    </div>
+
+                    <div class="skill-card">
+                        <h3>HTML</h3>
+                        <p>
+                            Building structured and semantic
+                            web page layouts.
+                        </p>
+                    </div>
+
+                    <div class="skill-card">
+                        <h3>CSS</h3>
+                        <p>
+                            Styling responsive websites with
+                            modern layouts and animations.
+                        </p>
+                    </div>
+
+                    <div class="skill-card">
+                        <h3>Design Thinking</h3>
+                        <p>
+                            Identifying problems and developing
+                            practical, user-centred solutions.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS SECTION -->
+        <section id="projects">
+            <div class="container">
+                <p class="section-label">Selected Work</p>
+
+                <h2 class="section-title">Featured Projects</h2>
+
+                <p class="section-description">
+                    A selection of projects where I explore ideas,
+                    solve problems, and create meaningful experiences.
+                </p>
+
+                <div class="projects-grid">
+
+                    <div class="project-card">
+                        <div class="project-image">
+                            AjoLedger
+                        </div>
+
+                        <div class="project-info">
+                            <h3>AjoLedger</h3>
+
+                            <p>
+                                A savings management platform designed
+                                to help informal savings groups track
+                                contributions and manage their finances.
+                            </p>
+
+                            <a href="#" class="project-link">
+                                View Case Study →
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-image">
+                            PayFlow
+                        </div>
+
+                        <div class="project-info">
+                            <h3>PayFlow</h3>
+
+                            <p>
+                                A global payment and currency exchange
+                                concept designed for freelancers and
+                                small businesses.
+                            </p>
+
+                            <a href="#" class="project-link">
+                                View Case Study →
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-image">
+                            Amala Sky
+                        </div>
+
+                        <div class="project-info">
+                            <h3>Amala Sky</h3>
+
+                            <p>
+                                A restaurant web experience that allows
+                                customers to explore local meals and
+                                place orders for pickup.
+                            </p>
+
+                            <a href="#" class="project-link">
+                                View Project →
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-image">
+                            Coming Soon
+                        </div>
+
+                        <div class="project-info">
+                            <h3>More Projects</h3>
+
+                            <p>
+                                I'm continuously exploring new ideas
+                                and building better digital experiences.
+                            </p>
+
+                            <a href="#contact" class="project-link">
+                                Work With Me →
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact">
+            <div class="container">
+
+                <p class="section-label">Get In Touch</p>
+
+                <h2 class="section-title">
+                    Let's create something meaningful.
+                </h2>
+
+                <p class="section-description">
+                    Have a project, opportunity, or idea you'd like
+                    to discuss? Feel free to reach out.
+                </p>
+
+                <div class="contact-content">
+
+                    <div class="contact-text">
+                        <h3>Let's work together.</h3>
+
+                        <p>
+                            I'm open to collaborations, freelance
+                            opportunities, and meaningful conversations
+                            about design and technology.
+                        </p>
+
+                        <p>Email me at:</p>
+
+                        <a
+                            href="mailto:hammedabulbasit023@gmail.com"
+                            class="email-link"
+                        >
+                            hammedabulbasit023@gmail.com
+                        </a>
+                    </div>
+
+                    <div class="social-links">
+
+                        <a
+                            href="https://www.behance.net/abdulbahammed"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Behance ↗
+                        </a>
+
+                        <a
+                            href="https://wa.me/+2349066939385"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            WhatsApp ↗
+                        </a>
+
+                        <a
+                            href="https://www.instagram.com/YOUR_USERNAME"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Instagram ↗
+                        </a>
+
+                        <a
+                            href="https://linkedin.com/in/abdulbasit-hammed-697602323"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            LinkedIn ↗
+                        </a>
+
+                        <a
+                            href="https://www.upwork.com/freelancers/~01866c18cc1d6e6ef7?viewMode=1"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Upwork ↗
+                        </a>
+
+                        <a
+                            href="https://contra.com/hammed_abdulbasit_73xyt20p/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Contra ↗
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>
+                © 2026 Kashi. Designed and built with purpose.
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
